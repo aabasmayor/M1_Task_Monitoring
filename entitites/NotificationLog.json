@@ -1,0 +1,47 @@
+{
+  "name": "NotificationLog",
+  "type": "object",
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "description": "Related task ID"
+    },
+    "task_title": {
+      "type": "string",
+      "description": "Task title at time of notification"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "email",
+        "teams"
+      ],
+      "description": "Notification channel"
+    },
+    "event": {
+      "type": "string",
+      "enum": [
+        "task_created",
+        "task_done"
+      ],
+      "description": "What triggered the notification"
+    },
+    "recipient": {
+      "type": "string",
+      "description": "Who was notified"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "sent",
+        "failed"
+      ],
+      "description": "Delivery status"
+    }
+  },
+  "required": [
+    "task_id",
+    "type",
+    "event"
+  ]
+}
